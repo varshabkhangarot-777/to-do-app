@@ -13,7 +13,11 @@ function Login() {
     e.preventDefault();
 
     try {
-      await signInWithEmailAndPassword(auth, email.trim(), password);
+      await signInWithEmailAndPassword(
+        auth,
+        email.trim(),
+        password
+      );
 
       alert("Login Successful");
 
@@ -22,7 +26,7 @@ function Login() {
 
       navigate("/todo");
     } catch (error) {
-      console.error("Login Error:", error);
+      console.log(error);
 
       switch (error.code) {
         case "auth/user-not-found":
@@ -39,10 +43,6 @@ function Login() {
 
         case "auth/invalid-credential":
           alert("Invalid email or password");
-          break;
-
-        case "auth/network-request-failed":
-          alert("Check your internet connection");
           break;
 
         default:
@@ -129,6 +129,25 @@ function Login() {
             Login
           </button>
         </form>
+
+        <p
+          style={{
+            textAlign: "center",
+            marginTop: "15px",
+          }}
+        >
+          Don't have an account?{" "}
+          <span
+            onClick={() => navigate("/")}
+            style={{
+              color: "#2563eb",
+              cursor: "pointer",
+              fontWeight: "bold",
+            }}
+          >
+            Sign Up
+          </span>
+        </p>
       </div>
     </div>
   );

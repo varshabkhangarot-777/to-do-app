@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { createUserWithEmailAndPassword } from "firebase/auth";
 import { doc, setDoc } from "firebase/firestore";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import { auth, db } from "../firebase";
 
 function Signup() {
@@ -142,6 +142,16 @@ function Signup() {
             Signup
           </button>
         </form>
+
+        <p
+          style={{
+            textAlign: "center",
+            marginTop: "15px",
+          }}
+        >
+          Already have an account?{" "}
+          <Link to="/login">Login</Link>
+        </p>
       </div>
     </div>
   );
