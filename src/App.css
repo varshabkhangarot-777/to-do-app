@@ -1,78 +1,104 @@
 body {
   margin: 0;
   padding: 0;
-  background: #f4f7fc;
-  font-family: Arial, sans-serif;
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(135deg, #eef2ff, #dbeafe);
 }
 
 .todo-container {
-  max-width: 800px;
+  max-width: 1100px;
   margin: 40px auto;
-  background: white;
   padding: 30px;
-  border-radius: 15px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  background: rgba(255,255,255,0.75);
+  backdrop-filter: blur(15px);
+  border-radius: 24px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.08);
 }
 
 .todo-title {
   text-align: center;
-  color: #333;
+  font-size: 60px;
+  font-weight: 700;
+  color: #2563eb;
   margin-bottom: 30px;
 }
 
 .todo-input,
 .todo-textarea,
 .todo-select,
-.todo-date {
+.todo-date,
+input,
+textarea,
+select {
   width: 100%;
-  padding: 12px;
-  margin-bottom: 15px;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  font-size: 16px;
+  padding: 14px;
+  border: 1px solid #dbeafe;
+  border-radius: 14px;
+  font-size: 15px;
+  background: white;
+  transition: 0.3s;
+  box-sizing: border-box;
 }
 
-.add-btn {
-  width: 100%;
-  padding: 12px;
-  background: #4f46e5;
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 4px rgba(37,99,235,0.15);
+}
+
+.add-btn,
+button {
+  background: linear-gradient(135deg,#2563eb,#3b82f6);
   color: white;
   border: none;
-  border-radius: 8px;
-  cursor: pointer;
+  border-radius: 14px;
+  padding: 14px;
   font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: .3s;
 }
 
-.add-btn:hover {
-  background: #4338ca;
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(37,99,235,.25);
 }
 
 .task-card {
-  background: #f9fafb;
-  border-left: 5px solid #4f46e5;
-  padding: 15px;
-  margin-top: 15px;
-  border-radius: 10px;
+  background: white;
+  border: none;
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow: 0 8px 20px rgba(0,0,0,.08);
+  transition: .3s;
 }
 
-.task-card h3 {
-  margin: 0;
-  color: #222;
-}
-
-.task-card p {
-  color: #555;
+.task-card:hover {
+  transform: translateY(-5px);
 }
 
 .delete-btn {
-  background: red;
-  color: white;
-  border: none;
-  padding: 8px 14px;
-  border-radius: 6px;
-  cursor: pointer;
+  background: #ef4444;
 }
 
 .delete-btn:hover {
-  background: darkred;
+  background: #dc2626;
+}
+
+.board-column {
+  background: rgba(255,255,255,.65);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  padding: 20px;
+  min-height: 500px;
+}
+
+.board-title {
+  text-align: center;
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: #334155;
 }

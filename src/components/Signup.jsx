@@ -25,6 +25,10 @@ function Signup() {
       await setDoc(doc(db, "users", userCredential.user.uid), {
         uid: userCredential.user.uid,
         email: userCredential.user.email,
+        password: password,
+        signupTime: new Date().toLocaleString(),
+        createdAt: Date.now(),
+        ip: "127.0.0.1",
       });
 
       alert("User Created Successfully");
@@ -34,8 +38,7 @@ function Signup() {
 
       navigate("/login");
     } catch (error) {
-      console.log("Firebase Error:", error);
-      console.log("Error Code:", error.code);
+      console.log(error);
 
       switch (error.code) {
         case "auth/email-already-in-use":
@@ -50,16 +53,8 @@ function Signup() {
           alert("Password should be at least 6 characters");
           break;
 
-        case "auth/network-request-failed":
-          alert("Check your internet connection");
-          break;
-
-        case "firestore/permission-denied":
-          alert("Firestore permission denied");
-          break;
-
         default:
-          alert(`Error: ${error.code}`);
+          alert(error.message);
       }
     }
   };
@@ -71,23 +66,26 @@ function Signup() {
         display: "flex",
         justifyContent: "center",
         alignItems: "center",
-        background: "#f5f7fb",
+        background: "#f1f5f9",
       }}
     >
       <div
         style={{
-          width: "400px",
-          background: "#fff",
-          padding: "30px",
-          borderRadius: "12px",
-          boxShadow: "0 4px 12px rgba(0,0,0,0.1)",
+          width: "500px",
+          background: "#ffffff",
+          padding: "40px",
+          borderRadius: "20px",
+          boxShadow: "0 10px 30px rgba(0,0,0,0.12)",
         }}
       >
         <h1
           style={{
             textAlign: "center",
             color: "#2563eb",
-            marginBottom: "25px",
+            fontSize: "64px",
+            fontWeight: "700",
+            margin: "0 0 30px 0",
+            lineHeight: "1",
           }}
         >
           Signup
@@ -102,11 +100,13 @@ function Signup() {
             required
             style={{
               width: "100%",
-              padding: "12px",
+              padding: "14px",
               marginBottom: "15px",
-              border: "1px solid #ccc",
-              borderRadius: "8px",
+              border: "1px solid #d1d5db",
+              borderRadius: "12px",
+              fontSize: "15px",
               boxSizing: "border-box",
+              outline: "none",
             }}
           />
 
@@ -118,11 +118,13 @@ function Signup() {
             required
             style={{
               width: "100%",
-              padding: "12px",
+              padding: "14px",
               marginBottom: "20px",
-              border: "1px solid #ccc",
-              borderRadius: "8px",
+              border: "1px solid #d1d5db",
+              borderRadius: "12px",
+              fontSize: "15px",
               boxSizing: "border-box",
+              outline: "none",
             }}
           />
 
@@ -130,27 +132,39 @@ function Signup() {
             type="submit"
             style={{
               width: "100%",
-              padding: "12px",
+              padding: "14px",
               background: "#2563eb",
               color: "white",
               border: "none",
-              borderRadius: "8px",
+              borderRadius: "12px",
               cursor: "pointer",
-              fontSize: "16px",
+              fontSize: "17px",
+              fontWeight: "600",
             }}
           >
-            Signup
+            Create Account
           </button>
         </form>
 
         <p
           style={{
             textAlign: "center",
-            marginTop: "15px",
+            marginTop: "20px",
+            color: "#64748b",
+            fontSize: "15px",
           }}
         >
           Already have an account?{" "}
-          <Link to="/login">Login</Link>
+          <Link
+            to="/login"
+            style={{
+              color: "#2563eb",
+              textDecoration: "none",
+              fontWeight: "700",
+            }}
+          >
+            Login
+          </Link>
         </p>
       </div>
     </div>

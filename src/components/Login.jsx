@@ -6,6 +6,7 @@ import { auth } from "../firebase";
 function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [isAdmin, setIsAdmin] = useState(false);
 
   const navigate = useNavigate();
 
@@ -13,13 +14,28 @@ function Login() {
     e.preventDefault();
 
     try {
+      // Admin Login
+      if (isAdmin) {
+        if (
+          email.trim() === "admin@gmail.com" &&
+          password === "admin123"
+        ) {
+          alert("Admin Login Successful");
+          navigate("/dashboard");
+        } else {
+          alert("Invalid Admin Credentials");
+        }
+        return;
+      }
+
+      // User Login
       await signInWithEmailAndPassword(
         auth,
         email.trim(),
         password
       );
 
-      alert("Login Successful");
+      alert("User Login Successful");
 
       setEmail("");
       setPassword("");
@@ -58,27 +74,79 @@ function Login() {
         display: "flex",
         justifyContent: "center",
         alignItems: "center",
-        background: "#f5f7fb",
+        background: "#f1f5f9",
       }}
     >
       <div
         style={{
-          width: "400px",
-          background: "#fff",
-          padding: "30px",
-          borderRadius: "12px",
-          boxShadow: "0 4px 12px rgba(0,0,0,0.1)",
+          width: "500px",
+          background: "#ffffff",
+          padding: "40px",
+          borderRadius: "20px",
+          boxShadow: "0 10px 30px rgba(0,0,0,0.12)",
         }}
       >
         <h1
           style={{
             textAlign: "center",
             color: "#2563eb",
-            marginBottom: "25px",
+            fontSize: "64px",
+            fontWeight: "700",
+            margin: "0 0 30px 0",
+            lineHeight: "1",
           }}
         >
           Login
         </h1>
+
+        {/* Toggle Buttons */}
+        <div
+          style={{
+            display: "flex",
+            marginBottom: "25px",
+            background: "#eef2ff",
+            borderRadius: "12px",
+            padding: "4px",
+          }}
+        >
+          <button
+            type="button"
+            onClick={() => setIsAdmin(false)}
+            style={{
+              flex: 1,
+              padding: "14px",
+              border: "none",
+              borderRadius: "10px",
+              cursor: "pointer",
+              transition: "0.3s",
+              background: !isAdmin ? "#2563eb" : "transparent",
+              color: !isAdmin ? "#fff" : "#334155",
+              fontWeight: "600",
+              fontSize: "15px",
+            }}
+          >
+            Login as User
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setIsAdmin(true)}
+            style={{
+              flex: 1,
+              padding: "14px",
+              border: "none",
+              borderRadius: "10px",
+              cursor: "pointer",
+              transition: "0.3s",
+              background: isAdmin ? "#2563eb" : "transparent",
+              color: isAdmin ? "#fff" : "#334155",
+              fontWeight: "600",
+              fontSize: "15px",
+            }}
+          >
+            Login as Admin
+          </button>
+        </div>
 
         <form onSubmit={handleLogin}>
           <input
@@ -89,11 +157,13 @@ function Login() {
             required
             style={{
               width: "100%",
-              padding: "12px",
+              padding: "14px",
               marginBottom: "15px",
-              border: "1px solid #ccc",
-              borderRadius: "8px",
+              border: "1px solid #d1d5db",
+              borderRadius: "12px",
+              fontSize: "15px",
               boxSizing: "border-box",
+              outline: "none",
             }}
           />
 
@@ -105,11 +175,13 @@ function Login() {
             required
             style={{
               width: "100%",
-              padding: "12px",
+              padding: "14px",
               marginBottom: "20px",
-              border: "1px solid #ccc",
-              borderRadius: "8px",
+              border: "1px solid #d1d5db",
+              borderRadius: "12px",
+              fontSize: "15px",
               boxSizing: "border-box",
+              outline: "none",
             }}
           />
 
@@ -117,23 +189,26 @@ function Login() {
             type="submit"
             style={{
               width: "100%",
-              padding: "12px",
+              padding: "14px",
               background: "#2563eb",
               color: "white",
               border: "none",
-              borderRadius: "8px",
+              borderRadius: "12px",
               cursor: "pointer",
-              fontSize: "16px",
+              fontSize: "17px",
+              fontWeight: "600",
             }}
           >
-            Login
+            {isAdmin ? "Admin Login" : "User Login"}
           </button>
         </form>
 
         <p
           style={{
             textAlign: "center",
-            marginTop: "15px",
+            marginTop: "20px",
+            color: "#64748b",
+            fontSize: "15px",
           }}
         >
           Don't have an account?{" "}
@@ -142,7 +217,7 @@ function Login() {
             style={{
               color: "#2563eb",
               cursor: "pointer",
-              fontWeight: "bold",
+              fontWeight: "700",
             }}
           >
             Sign Up
